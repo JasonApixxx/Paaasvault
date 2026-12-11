@@ -1,0 +1,91 @@
+/* Оформление PassVault */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6fa;
+    -pv-accent: #1e5aa8;
+}
+
+.app-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pv-accent;
+}
+
+.subtitle, .hint {
+    -fx-text-fill: #6b7280;
+}
+
+.hint {
+    -fx-font-size: 12px;
+}
+
+.header {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.field-label {
+    -fx-padding: 8 0 0 0;
+}
+
+.error {
+    -fx-text-fill: #b00020;
+}
+
+.status {
+    -fx-text-fill: #4b5563;
+}
+
+.button {
+    -fx-background-radius: 5;
+    -fx-padding: 6 12 6 12;
+}
+
+.button.accent {
+    -fx-background-color: -pv-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.accent:hover {
+    -fx-background-color: derive(-pv-accent, -12%);
+}
+
+.button.danger {
+    -fx-text-fill: #b00020;
+}
+
+.text-field, .password-field, .text-area {
+    -fx-background-radius: 4;
+}
+
+.method-chooser {
+    -fx-border-color: #c9d2e0;
+    -fx-border-radius: 6;
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 10 12;
+    -fx-spacing: 6;
+}
+
+.chooser-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+.method-item .hint {
+    -fx-padding: 0 0 0 24;
+}
+
+.table-view {
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+}
+
+.raw-table .table-cell {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}

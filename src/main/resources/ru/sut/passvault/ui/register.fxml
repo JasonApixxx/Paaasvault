@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import ru.sut.passvault.ui.MethodChooser?>
+
+<!-- Окно регистрации пользователя -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.sut.passvault.ui.RegisterController" spacing="10" styleClass="dialog">
+    <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+
+    <Label text="Новый пользователь" styleClass="header"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110"/>
+            <ColumnConstraints prefWidth="300" hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Логин:" GridPane.rowIndex="0"/>
+        <TextField fx:id="login" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Пароль:" GridPane.rowIndex="1"/>
+        <PasswordField fx:id="password" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Повтор пароля:" GridPane.rowIndex="2"/>
+        <PasswordField fx:id="confirm" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <MethodChooser fx:id="chooser" title="Как хранить логин и пароль"/>
+    <Label text="Пароль: не менее 8 символов, обязательно буквы и цифры" styleClass="hint"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Зарегистрироваться" defaultButton="true" styleClass="accent" onAction="#onSubmit"/>
+        <Button text="Отмена" cancelButton="true" onAction="#onCancel"/>
+    </HBox>
+</VBox>

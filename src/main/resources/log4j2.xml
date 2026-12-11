@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Журналирование PassVault (Log4j 2):
+    консоль   — уровень INFO и выше;
+    файл      — logs/passvault.log, уровень DEBUG и выше, ротация по размеру 5 МБ (до 5 архивов).
+  Каталог журналов можно изменить системным свойством -Dpassvault.logdir=...
+  Пароли и логины пользователей в журнал не записываются.
+-->
+<Configuration status="WARN">
+    <Properties>
+        <Property name="logDir">${sys:passvault.logdir:-logs}</Property>
+        <Property name="pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %logger{1} - %msg%n%throwable</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${pattern}" charset="UTF-8"/>
+            <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+        </Console>
+        <RollingFile name="File" fileName="${logDir}/passvault.log"
+                     filePattern="${logDir}/passvault-%i.log.gz">
+            <PatternLayout pattern="${pattern}" charset="UTF-8"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="ru.sut.passvault" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Logger>
+        <Root level="WARN">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>

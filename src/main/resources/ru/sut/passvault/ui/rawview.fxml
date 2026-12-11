@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Содержимое базы данных в том виде, в котором оно хранится -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.sut.passvault.ui.RawViewController" spacing="6" styleClass="dialog"
+      prefWidth="860">
+    <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+
+    <Label text="Файл users.db — ваша учётная запись" styleClass="header"/>
+    <TableView fx:id="usersTable" prefHeight="80" minHeight="80" styleClass="raw-table"/>
+    <Label text="Файл entries.db — ваши записи" styleClass="header">
+        <VBox.margin><Insets top="8"/></VBox.margin>
+    </Label>
+    <TableView fx:id="entriesTable" prefHeight="220" styleClass="raw-table" VBox.vgrow="ALWAYS"/>
+    <Label fx:id="path" styleClass="hint"/>
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Закрыть" cancelButton="true" defaultButton="true" onAction="#onClose"/>
+    </HBox>
+</VBox>

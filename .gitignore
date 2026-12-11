@@ -1,0 +1,15 @@
+build/
+.gradle/
+data/
+logs/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+*.iml
+out/
+bin/
+gradlew
+gradlew.bat
+.project
+.DS_Store
+buildSrc/
